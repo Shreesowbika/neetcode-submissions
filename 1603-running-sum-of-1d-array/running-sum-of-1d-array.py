@@ -1,10 +1,6 @@
-class Solution(object):
-    def runningSum(self, nums):
-        if not nums:
-            return []
-        num=[nums[0]]
-        for i in range(1, len(nums)):
-            num.append(num[i-1] + nums[i])
-        return num
-
-        
+class Solution:
+    def runningSum(self, nums: list[int]) -> list[int]:
+        a=[nums[0]]
+        for i in range(1,len(nums)):
+            a.append(nums[i]+a[-1])
+        return a
