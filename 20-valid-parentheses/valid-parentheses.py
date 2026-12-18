@@ -1,9 +1,9 @@
 class Solution:
     def isValid(self, s: str) -> bool:
         ins={")":"(","]":"[","}":"{"}
-        a=[]
         if len(s)%2!=0:
             return False
+        a=[]
         for i in s:
             if i in ["(","[","{"]:
                 a.append(i)
