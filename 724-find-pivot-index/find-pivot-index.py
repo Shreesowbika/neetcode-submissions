@@ -1,10 +1,12 @@
 class Solution:
     def pivotIndex(self, nums: list[int]) -> int:
-        a=sum(nums)
-        b=0
-
+        front=[0]
+        back=[0]
         for i in range(len(nums)):
-            if b==a-b-nums[i]:
+            front.append(nums[i]+front[-1])
+            back.append(nums[len(nums)-i-1]+back[-1])
+        for i in range(len(nums)):
+            if front[i]==back[len(nums)-1-i]:
                 return i
-            b+=nums[i]
+
         return -1
