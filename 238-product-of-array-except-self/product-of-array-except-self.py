@@ -1,17 +1,18 @@
 class Solution:
     def productExceptSelf(self, nums: list[int]) -> list[int]:
-        a=1
-        front=[1]
-        back=[1]
-        out=[]
-        for i in range(1,len(nums)):
-            front.append(a*nums[i-1])
-            a=a*nums[i-1]
-        a=1
-        for i in range(len(nums)-2,-1,-1):
-            back.append(a*nums[i+1])
-            a=a*nums[i+1]
-        back.reverse()
-        for i in range(len(nums)):
-            out.append(front[i]*back[i])
+        n = len(nums)
+        out = [1] * n
+        
+        # First pass: store prefix products directly in 'out'
+        prefix = 1
+        for i in range(n):
+            out[i] = prefix
+            prefix *= nums[i]
+            
+        # Second pass: multiply by suffix products on the fly
+        suffix = 1
+        for i in range(n - 1, -1, -1):
+            out[i] *= suffix
+            suffix *= nums[i]
+            
         return out
