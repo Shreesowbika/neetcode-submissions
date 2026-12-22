@@ -1,16 +1,17 @@
-class Solution(object):
-    def productExceptSelf(self, nums):
-        n=len(nums)
-        pro=[1]*n
+class Solution:
+    def productExceptSelf(self, nums: list[int]) -> list[int]:
         a=1
-        for i in range(n):
-            pro[i]=a
-            a=a*nums[i]
-        b=1
-        for i in range(n-1,-1,-1):
-            pro[i]=b*pro[i]
-            b=b*nums[i]
-        return pro
-
-        
-        
+        front=[1]
+        back=[1]
+        out=[]
+        for i in range(1,len(nums)):
+            front.append(a*nums[i-1])
+            a=a*nums[i-1]
+        a=1
+        for i in range(len(nums)-2,-1,-1):
+            back.append(a*nums[i+1])
+            a=a*nums[i+1]
+        back.reverse()
+        for i in range(len(nums)):
+            out.append(front[i]*back[i])
+        return out
