@@ -2,21 +2,14 @@ class Solution:
     def longestConsecutive(self, nums: list[int]) -> int:
         if not nums:
             return 0
-            
-        num_set = set(nums)
+        nums = set(nums)
         longest = 0
-        
-        for num in num_set:
-            # Only start counting if 'num' is the very first number of a sequence
-            if (num - 1) not in num_set:
-                current_num = num
-                current_streak = 1
-                
-                # Count how far the consecutive sequence goes forward
-                while (current_num + 1) in num_set:
-                    current_num += 1
-                    current_streak += 1
-                    
-                longest = max(longest, current_streak)
-                
+        for i in nums:
+            if (i - 1) not in nums:
+                curr = 1
+                num = i
+                while (num + 1) in nums:
+                    curr += 1
+                    num += 1
+                longest = max(longest, curr)
         return longest
