@@ -1,23 +1,25 @@
 class Solution:
     def copyRandomList(self, head: 'Optional[Node]') -> 'Optional[Node]':
-        if not head:
-            return None
+        original_head = head
 
-        # Map original nodes to their cloned copies
-        old_to_new = {}
+        copy = Node(0)
+        copy_head = copy
 
-        # First pass: create all cloned nodes
-        curr = head
-        while curr:
-            old_to_new[curr] = Node(curr.val)
-            curr = curr.next
+        copies = {}
 
-        # Second pass: assign next and random pointers
-        curr = head
-        while curr:
-            copy = old_to_new[curr]
-            copy.next = old_to_new.get(curr.next)
-            copy.random = old_to_new.get(curr.random)
-            curr = curr.next
+        while head:
+            copy.next = Node(head.val)
+            copies[head] = copy.next
+        
+            copy = copy.next
+            head = head.next
 
-        return old_to_new[head]
+        copy = copy_head.next
+        head = original_head
+
+        while head:
+            copy.random = copies.get(head.random)
+            copy = copy.next
+            head = head.next
+
+        return copy_head.next
